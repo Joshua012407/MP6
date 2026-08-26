@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Item Management</title>
+</head>
+<body>
+
+	<h1>Item Management System</h1>
+	Item Name:<input id="itemName" type="text"><br><br>
+	Quantity:<input id="quantity" type="number"><br><br>
+	Price:<input id="itemPrice" type="number"><br><br>
+
+	<button onClick="add()">Add Item</button>
+	<p id="message"></p>
+	<hr>
+	<h2>Item Records</h2>
+	<table border="1" cellpadding="8">
+		<tr>
+			<th>CTR</th>
+			<th>Item Name</th>
+			<th>Quantity</th>
+			<th>Price</th>
+			<th>Total Price</th>
+			<th>Actions</th>
+		</tr>
+		<tbody id="itemList"></tbody>
+		<tr>
+			<th colspan="4">Grand Total</th>
+			<th id="grandTotal">0</th>
+			<th></th>
+		</tr>
+	</table>
+
+	<script>
+		let items = [];
+		let ctr = 10001;
+		function add() {
+			let n = document.getElementById("itemName").value;
+			let q = Number(document.getElementById("quantity").value);
+			let p = Number(document.getElementById("itemPrice").value);
+			if (n.trim() === "") {
+				document.getElementById("message").innerText = "Please Enter the Item Name.";
+				return;
+			}
+
+			if (q <= 0) {
+				document.getElementById("message").innerText = "Quantity must be greater than zero.";
+				return;
+			}
+			if (p <= 0) {
+				document.getElementById("message").innerText = "Price must be greater than zero.";
+				return;
+			}
+
+			items[items.length] = {
+				ctr: ctr++,
+				n: n,
+				q: q,
+				p: p,
+				t: q * p
+			};
+			show();
+			document.getElementById("itemName").value = "";
+			document.getElementById("quantity").value = "";
+			document.getElementById("itemPrice").value = "";
+			document.getElementById("message").innerText = "Item Added Successfully.";
+		}
+		function show() {
+			let output = "";
+			let grand = 0; 
+			for (let i = 0; i < items.length; i++) {
+				output += "<tr>" +
+				"<td>" + items[i].ctr + "</td>" +
+				"<td>" + items[i].n + "</td>" +
+				"<td>" + items[i].q + "</td>" +
+				"<td>" + items[i].p + "</td>" +
+				"<td>" + items[i].t + "</td>" +
+                "<td>" +
+                "<button onClick='edit(" + i + ")'>Update</button>" +
+                "<button onClick='del(" + i + ")'>Delete</button>" +
+                "</td>" +
+                "</tr>";
+                grand += items[i].t;
+			}
+			document.getElementById("itemList").innerHTML = output;
+			document.getElementById("grandTotal").innerHTML = grand;
+		}
+		function del(i) {
+			for (let x = i ; x < items.length - 1; x++) {
+				items[x] = items[x + 1];
+			}
+			items.length = items.length - 1;
+			document.getElementById("message").innerText = "Item deleted successfully.";
+			show();
+		}
+		function edit(i) {
+			let x = items[i];
+			document.getElementById("itemName").value = x.n;
+			document.getElementById("quantity").value = x.q;
+			document.getElementById("itemPrice").value = x.p;
+			for (let j = i; j < items.length - 1; j++) {
+				items[j] = items[j + 1];
+			}
+			items.length = items.length - 1;
+			document.getElementById("message").innerText = "Edit item, then click add item to update.";
+			show();
+		}
+	</script>
+</body>
+</html>
+
+
+	
